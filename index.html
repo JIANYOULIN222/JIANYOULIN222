@@ -1,1 +1,97 @@
 <h1>Hello GitHub</h1>
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心跳校園</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>🌸 心跳校園</h1>
+        <div id="story-box" class="card">
+            <p id="text">載入中...</p>
+            <div id="options"></div>
+        </div>
+        <button id="restart" class="hidden" onclick="startGame()">重新開始</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+body { background: #ffeef2; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex;
+justify-content: center; padding: 20px; }
+.game-container { max-width: 500px; width: 100%; text-align: center; }
+.card { background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(255,105,180,0.2);
+margin-bottom: 20px; }
+#text { font-size: 1.2rem; color: #444; line-height: 1.8; margin-bottom: 30px; min-height: 100px; }
+button {
+display: block; width: 100%; padding: 15px; margin: 10px 0;
+border: none; border-radius: 10px; background: #ff75a0; color: white;
+font-size: 1rem; cursor: pointer; transition: 0.2s;
+}
+button:hover { background: #ff4d80; transform: translateY(-2px); }
+.hidden { display: none; }
+
+const story = {
+start: {
+text: "今天是轉學第一天，你在走廊轉角撞到了一個拿著書的女生...",
+options: [
+{ text: "對不起！立刻幫她撿書", next: "help" },
+{ text: "呆在原地，不知道該說什麼", next: "freeze" }
+]
+},
+help: {
+text: "她笑了笑說：『謝謝你，你也是轉學生嗎？』",
+options: [
+{ text: "『對啊，我剛來，能帶我參觀嗎？』", next: "tour" },
+{ text: "『呃，沒事，我先走了。』", next: "normal_end" }
+]
+},
+freeze: {
+text: "她嘟著嘴說：『撞到人都不道歉嗎？真奇怪的人。』",
+options: [
+{ text: "連忙道歉並解釋自己太緊張", next: "help" },
+{ text: "直接跑掉", next: "bad_end" }
+]
+},
+tour: {
+text: "你們聊得很開心，放學後她約你一起去頂樓看夕陽...",
+options: [
+{ text: "答應她", next: "good_end" },
+{ text: "說要回家寫作業", next: "normal_end" }
+]
+},
+good_end: { text: "結局：【真愛降臨】\n夕陽下，你們約定明天也要一起吃午餐。感覺校園生活會很精彩！", options: [] },
+normal_end: { text: "結局：【平凡日常】\n你們成了點頭之交，雖然沒有發展成戀人，但也是段不錯的回憶。", options: [] },
+bad_end: { text: "結局：【邊緣人傳說】\n你在開學第一天就成了大家口中的『怪人』，戀愛路漫長啊...", options: [] }
+};
+
+function startGame() {
+updatePage('start');
+document.getElementById('restart').classList.add('hidden');
+}
+
+function updatePage(nodeId) {
+const node = story[nodeId];
+document.getElementById('text').innerText = node.text;
+const optionsDiv = document.getElementById('options');
+optionsDiv.innerHTML = '';
+
+if (node.options.length === 0) {
+document.getElementById('restart').classList.remove('hidden');
+} else {
+node.options.forEach(opt => {
+const btn = document.createElement('button');
+btn.innerText = opt.text;
+btn.onclick = () => updatePage(opt.next);
+optionsDiv.appendChild(btn);
+});
+}
+}
+
+startGame();
